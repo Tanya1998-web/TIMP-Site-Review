@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TIMP | Trade & Investment Management Portal</title>
+    <!-- Modern Typography: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/style.css">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Top Action Bar (Language, Login) -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-bar-content">
+                <div class="language-selector">
+                    <i class="fa-solid fa-globe"></i>
+                    <select id="lang-switch">
+                        <option value="en">English</option>
+                        <option value="fr">Français</option>
+                        <option value="ar">العربية</option>
+                        <option value="pt">Português</option>
+                    </select>
+                </div>
+                <div class="auth-links">
+                    <a href="#" class="login-link">Sign In</a>
+                    <a href="#" class="btn btn-outline btn-sm">Register Interest</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Navigation -->
+    <header class="main-header">
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <!-- Placeholder for Afreximbank Logo -->
+                <div class="logo-icon">TIMP</div>
+                <div class="logo-text">
+                    <span class="bank-name">Afreximbank</span>
+                    <span class="portal-name">Trade & Investment Management</span>
+                </div>
+            </a>
+            
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="#" class="active">Home</a></li>
+                    <li><a href="#events">Roadshows & Forums</a></li>
+                    <li><a href="#pipeline">Investment Pipeline</a></li>
+                    <li><a href="#dealroom">Deal Room</a></li>
+                    <li><a href="#knowledge">Knowledge Center</a></li>
+                </ul>
+            </nav>
+            
+            <button class="menu-toggle"><i class="fa-solid fa-bars"></i></button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-overlay"></div>
+        <div class="container hero-content">
+            <div class="hero-text">
+                <span class="badge">Accelerating Intra-African Trade</span>
+                <h1>Catalyzing Africa's <span>Growth Potential</span></h1>
+                <p>A centralized digital ecosystem for intelligence-driven business development, structural capital mobilization, and measurable transaction outcomes.</p>
+                <div class="hero-actions">
+                    <a href="#events" class="btn btn-primary btn-lg">Explore Upcoming Forums</a>
+                    <a href="#pipeline" class="btn btn-secondary btn-lg">View Digital Deal Books</a>
+                </div>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fa-solid fa-handshake"></i></div>
+                    <h3>30,000+</h3>
+                    <p>Institutional Investors</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fa-solid fa-chart-line"></i></div>
+                    <h3>$4.2B+</h3>
+                    <p>Deals Originated</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fa-solid fa-globe-africa"></i></div>
+                    <h3>54</h3>
+                    <p>Member States Supported</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Project Pipeline Preview Section -->
+    <section id="pipeline" class="section bg-light">
+        <div class="container">
+            <div class="section-header">
+                <h2>Featured Investment Opportunities</h2>
+                <p>Curated, bankable projects verified by Afreximbank across high-growth sectors.</p>
+                <a href="#" class="view-all">View All Deal Books <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+            
+            <div class="card-grid">
+                <!-- Deal Card 1 -->
+                <div class="deal-card">
+                    <div class="deal-image img-placeholder-1">
+                        <span class="deal-tag">Energy & Infrastructure</span>
+                    </div>
+                    <div class="deal-content">
+                        <h3>Regional Power Interconnector</h3>
+                        <p class="deal-location"><i class="fa-solid fa-location-dot"></i> East Africa</p>
+                        <p class="deal-summary">Development of a 400kV high-voltage transmission line connecting three national grids to stabilize regional power supply.</p>
+                        <div class="deal-meta">
+                            <div class="meta-item">
+                                <span class="meta-label">Ticket Size:</span>
+                                <span class="meta-value">$150M</span>
+                            </div>
+                            <div class="meta-item">
+                                <span class="meta-label">Status:</span>
+                                <span class="meta-value status-warm">Seeking Lead Sponsor</span>
+                            </div>
+                        </div>
+                        <a href="#" class="btn btn-outline btn-block mt-3">Request Prospectus</a>
+                    </div>
+                </div>
+
+                <!-- Deal Card 2 -->
+                <div class="deal-card">
+                    <div class="deal-image img-placeholder-2">
+                        <span class="deal-tag">Agro-Processing</span>
+                    </div>
+                    <div class="deal-content">
+                        <h3>Integrated Agri-Industrial Park</h3>
+                        <p class="deal-location"><i class="fa-solid fa-location-dot"></i> West Africa</p>
+                        <p class="deal-summary">Establishment of a modern processing facility targeting export-oriented cash crops with integrated logistics hub.</p>
+                        <div class="deal-meta">
+                            <div class="meta-item">
+                                <span class="meta-label">Ticket Size:</span>
+                                <span class="meta-value">$85M</span>
+                            </div>
+                            <div class="meta-item">
+                                <span class="meta-label">Status:</span>
+                                <span class="meta-value status-hot">Due Diligence</span>
+                            </div>
+                        </div>
+                        <a href="#" class="btn btn-outline btn-block mt-3">Request Prospectus</a>
+                    </div>
+                </div>
+
+                <!-- Deal Card 3 -->
+                <div class="deal-card">
+                    <div class="deal-image img-placeholder-3">
+                        <span class="deal-tag">Digital Economy</span>
+                    </div>
+                    <div class="deal-content">
+                        <h3>Pan-African FinTech Switch</h3>
+                        <p class="deal-location"><i class="fa-solid fa-location-dot"></i> Multi-Region</p>
+                        <p class="deal-summary">Cross-border payment infrastructure facilitating real-time gross settlement across 15 member states currencies.</p>
+                        <div class="deal-meta">
+                            <div class="meta-item">
+                                <span class="meta-label">Ticket Size:</span>
+                                <span class="meta-value">$45M</span>
+                            </div>
+                            <div class="meta-item">
+                                <span class="meta-label">Status:</span>
+                                <span class="meta-value status-new">Early Stage</span>
+                            </div>
+                        </div>
+                        <a href="#" class="btn btn-outline btn-block mt-3">Request Prospectus</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Upcoming Events Section -->
+    <section id="events" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Global Roadshows & Forums</h2>
+                <p>Join us at our upcoming high-impact business development engagements.</p>
+            </div>
+            
+            <div class="events-timeline">
+                <!-- Event 1 -->
+                <div class="event-item featured">
+                    <div class="event-date">
+                        <span class="month">Oct</span>
+                        <span class="day">12-14</span>
+                        <span class="year">2026</span>
+                    </div>
+                    <div class="event-details">
+                        <span class="event-type">Flagship Investment Forum</span>
+                        <h3>Intra-African Trade Fair (IATF) Deal Room</h3>
+                        <p class="event-location"><i class="fa-solid fa-map-pin"></i> Algiers, Algeria (Hybrid)</p>
+                        <p>The premier B2B and B2G matchmaking event connecting project owners with global institutional investors.</p>
+                        <div class="event-actions">
+                            <a href="#" class="btn btn-primary btn-sm">Register to Attend</a>
+                            <a href="#" class="btn btn-text btn-sm">View Agenda</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Event 2 -->
+                <div class="event-item">
+                    <div class="event-date">
+                        <span class="month">Nov</span>
+                        <span class="day">05</span>
+                        <span class="year">2026</span>
+                    </div>
+                    <div class="event-details">
+                        <span class="event-type">Regional Roadshow</span>
+                        <h3>Caribbean-Africa Investment Summit</h3>
+                        <p class="event-location"><i class="fa-solid fa-map-pin"></i> Bridgetown, Barbados</p>
+                        <p>Exploring cross-continental joint ventures in tourism, logistics, and financial services.</p>
+                        <div class="event-actions">
+                            <a href="#" class="btn btn-primary btn-sm">Register to Attend</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- The Deal Room / Matchmaking CTA -->
+    <section id="dealroom" class="section cta-section">
+        <div class="container cta-container">
+            <div class="cta-content">
+                <h2>Enter the AI-Powered Deal Room</h2>
+                <p>Experience smart B2B networking. Our algorithms recommend optimal connections between capital allocators and project sponsors based on sector alignment, risk appetite, and ticket size.</p>
+                <ul class="feature-list">
+                    <li><i class="fa-solid fa-check-circle"></i> 1:1 Meeting Scheduling</li>
+                    <li><i class="fa-solid fa-check-circle"></i> Secure Document Data Rooms</li>
+                    <li><i class="fa-solid fa-check-circle"></i> 'Quickfire Snapshots' Video Pitches</li>
+                </ul>
+                <a href="#" class="btn btn-secondary btn-lg mt-3">Access Matchmaking Login</a>
+            </div>
+            <div class="cta-illustration">
+                <!-- Mockup of the dashboard UI -->
+                <div class="mock-dashboard">
+                    <div class="mock-header">
+                        <div class="mock-dots"></div>
+                        <div class="mock-title">Smart Match Recommendations</div>
+                    </div>
+                    <div class="mock-body">
+                        <div class="match-card">
+                            <div class="match-score">98% Match</div>
+                            <h4>Sovereign Wealth Fund A</h4>
+                            <p>Seeking: Infrastructure >$100M</p>
+                            <button class="mock-btn">Schedule Meeting</button>
+                        </div>
+                        <div class="match-card">
+                            <div class="match-score">85% Match</div>
+                            <h4>Regional DFI</h4>
+                            <p>Seeking: Agri-Business >$20M</p>
+                            <button class="mock-btn">Send Prospectus</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="logo-text text-white mb-2">
+                        <span class="bank-name">Afreximbank</span>
+                        <span class="portal-name">TIMP</span>
+                    </div>
+                    <p>Transforming trade and investment promotion into measurable capital mobilization outcomes.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Platform</h4>
+                    <ul>
+                        <li><a href="#">Investment Dashboard</a></li>
+                        <li><a href="#">Event Calendars</a></li>
+                        <li><a href="#">Virtual Exhibition</a></li>
+                        <li><a href="#">Document Repository</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">User Guide</a></li>
+                        <li><a href="#">Contact IT Desk</a></li>
+                        <li><a href="#">Data Privacy Policy</a></li>
+                        <li><a href="#">Terms of Use</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 African Export-Import Bank. All rights reserved.</p>
+                <div class="certifications">
+                    <span><i class="fa-solid fa-shield-halved"></i> GDPR Compliant</span>
+                    <span><i class="fa-solid fa-lock"></i> Bank-Grade Security</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Minimal JS for functionality -->
+    <script>
+        document.querySelector('.menu-toggle').addEventListener('click', function() {
+            this.classList.toggle('active');
+            document.querySelector('.main-nav').classList.toggle('active');
+        });
+
+        // Sticky Header Event
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('.main-header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+</html>

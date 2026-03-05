@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Events Calendar | TIMP</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Calendar Specific Styles */
+        .page-header {
+            background: linear-gradient(135deg, var(--clr-primary-dark) 0%, var(--clr-primary) 100%);
+            color: white;
+            padding: var(--spacing-xxl) 0;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            color: white;
+            font-size: 3rem;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .calendar-controls {
+            background: var(--clr-white);
+            padding: var(--spacing-md) var(--spacing-lg);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            margin-top: -30px;
+            position: relative;
+            z-index: 10;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: var(--spacing-md);
+        }
+
+        .search-bar {
+            flex: 1;
+            min-width: 300px;
+            position: relative;
+        }
+
+        .search-bar i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--clr-text-muted);
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 0.8rem 1rem 0.8rem 2.5rem;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            border-radius: var(--radius-md);
+            font-family: var(--font-main);
+            font-size: 1rem;
+            outline: none;
+            transition: border-color var(--transition-fast);
+        }
+
+        .search-bar input:focus {
+            border-color: var(--clr-primary);
+        }
+
+        .filter-group {
+            display: flex;
+            gap: var(--spacing-sm);
+        }
+
+        .filter-select {
+            padding: 0.8rem 1rem;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            border-radius: var(--radius-md);
+            font-family: var(--font-main);
+            color: var(--clr-text-main);
+            background: white;
+            outline: none;
+            cursor: pointer;
+        }
+
+        .calendar-grid {
+            padding: var(--spacing-xl) 0;
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: var(--spacing-xl);
+        }
+
+        .sidebar h3 {
+            margin-bottom: var(--spacing-md);
+            padding-bottom: var(--spacing-xs);
+            border-bottom: 2px solid var(--clr-text-light);
+        }
+
+        .region-list {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-sm);
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .region-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--spacing-sm) var(--spacing-md);
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .region-item:hover {
+            background: rgba(0, 0, 0, 0.02);
+        }
+
+        .region-item.active {
+            background: var(--clr-primary-light);
+            color: white;
+            font-weight: 600;
+        }
+
+        .region-item .count {
+            background: var(--clr-text-light);
+            color: var(--clr-text-main);
+            padding: 2px 8px;
+            border-radius: var(--radius-full);
+            font-size: 0.75rem;
+        }
+
+        .region-item.active .count {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+
+        .event-card {
+            display: flex;
+            background: white;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            margin-bottom: var(--spacing-lg);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            transition: all var(--transition-normal);
+        }
+
+        .event-card:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-3px);
+        }
+
+        .event-card .event-date {
+            min-width: 150px;
+        }
+
+        .event-card .event-details {
+            padding: var(--spacing-lg) var(--spacing-xl);
+        }
+
+        .event-meta {
+            display: flex;
+            gap: var(--spacing-lg);
+            margin-top: var(--spacing-md);
+            padding-top: var(--spacing-md);
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+            color: var(--clr-text-muted);
+            font-size: 0.9rem;
+        }
+
+        .event-meta span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        @media (max-width: 768px) {
+            .calendar-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .event-card {
+                flex-direction: column;
+            }
+
+            .event-card .event-date {
+                flex-direction: row;
+                justify-content: flex-start;
+                padding: var(--spacing-md);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container top-bar-content">
+            <div class="language-selector">
+                <i class="fa-solid fa-globe"></i>
+                <select id="lang-switch">
+                    <option value="en">English</option>
+                    <option value="fr">Français</option>
+                </select>
+            </div>
+            <div class="auth-links">
+                <a href="#" class="login-link">Sign In</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Navigation -->
+    <header class="main-header">
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">TIMP</div>
+                <div class="logo-text">
+                    <span class="bank-name">Afreximbank</span>
+                    <span class="portal-name">Trade & Investment Management</span>
+                </div>
+            </a>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="events.html" class="active">Roadshows & Forums</a></li>
+                    <li><a href="#">Investment Pipeline</a></li>
+                    <li><a href="#">Deal Room</a></li>
+                    <li><a href="#">Knowledge Center</a></li>
+                </ul>
+            </nav>
+            <button class="menu-toggle"><i class="fa-solid fa-bars"></i></button>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Global Roadshows & Forums</h1>
+            <p class="text-white" style="opacity: 0.8; font-size: 1.2rem;">Discover and register for upcoming
+                Afreximbank high-impact business development events.</p>
+        </div>
+    </section>
+
+    <!-- Calendar Content -->
+    <section class="container">
+        <!-- Controls -->
+        <div class="calendar-controls">
+            <div class="search-bar">
+                <i class="fa-solid fa-search"></i>
+                <input type="text" placeholder="Search events by keyword, theme, or location...">
+            </div>
+            <div class="filter-group">
+                <select class="filter-select">
+                    <option value="all">Every Month</option>
+                    <option value="oct">October 2026</option>
+                    <option value="nov">November 2026</option>
+                </select>
+                <select class="filter-select">
+                    <option value="all">All Types</option>
+                    <option value="roadshow">Roadshow</option>
+                    <option value="forum">Investment Forum</option>
+                    <option value="trade">Trade Fair</option>
+                </select>
+            </div>
+            <a href="#" class="btn btn-primary"><i class="fa-solid fa-plus" style="margin-right: 5px;"></i> Propose
+                Event</a>
+        </div>
+
+        <div class="calendar-grid">
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <h3>Regions</h3>
+                <div class="region-list">
+                    <div class="region-item active">
+                        <span>All Regions</span>
+                        <span class="count">12</span>
+                    </div>
+                    <div class="region-item">
+                        <span>North Africa</span>
+                        <span class="count">3</span>
+                    </div>
+                    <div class="region-item">
+                        <span>East Africa</span>
+                        <span class="count">2</span>
+                    </div>
+                    <div class="region-item">
+                        <span>West Africa</span>
+                        <span class="count">4</span>
+                    </div>
+                    <div class="region-item">
+                        <span>Southern Africa</span>
+                        <span class="count">1</span>
+                    </div>
+                    <div class="region-item">
+                        <span>Caribbean</span>
+                        <span class="count">2</span>
+                    </div>
+                </div>
+
+                <h3>Featured Topics</h3>
+                <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                    <span class="deal-tag"
+                        style="position: static; font-weight: normal; background: var(--clr-background);">FinTech</span>
+                    <span class="deal-tag"
+                        style="position: static; font-weight: normal; background: var(--clr-background);">Agro-Processing</span>
+                    <span class="deal-tag"
+                        style="position: static; font-weight: normal; background: var(--clr-background);">Energy
+                        Transition</span>
+                    <span class="deal-tag"
+                        style="position: static; font-weight: normal; background: var(--clr-background);">Infrastructure</span>
+                </div>
+            </div>
+
+            <!-- Event List -->
+            <div class="event-list">
+
+                <!-- Event 1 -->
+                <div class="event-card">
+                    <div class="event-date">
+                        <span class="month">Oct</span>
+                        <span class="day">12</span>
+                        <span class="year">2026</span>
+                    </div>
+                    <div class="event-details">
+                        <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                            <div>
+                                <span class="event-type">Flagship Investment Forum</span>
+                                <h3 style="margin-top: 5px;">Intra-African Trade Fair (IATF) Deal Room</h3>
+                            </div>
+                            <span class="deal-tag"
+                                style="position: static; background: var(--clr-secondary-light); color: var(--clr-primary-dark);">Registration
+                                Open</span>
+                        </div>
+                        <p style="margin-top: 10px; color: var(--clr-text-muted);">The premier B2B and B2G matchmaking
+                            event connecting Africa's leading project sponsors with global institutional investors
+                            across key growth sectors.</p>
+
+                        <div class="event-meta">
+                            <span><i class="fa-solid fa-map-pin"></i> Algiers, Algeria (Hybrid)</span>
+                            <span><i class="fa-solid fa-users"></i> ~400 Participants expected</span>
+                        </div>
+
+                        <div class="event-actions" style="margin-top: 20px;">
+                            <a href="#" class="btn btn-primary"
+                                onclick="alert('Registration flow would open here.')">Register to Attend</a>
+                            <a href="#" class="btn btn-outline">View Draft Agenda</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Event 2 -->
+                <div class="event-card">
+                    <div class="event-date" style="background: var(--clr-text-muted);">
+                        <span class="month">Nov</span>
+                        <span class="day">05</span>
+                        <span class="year">2026</span>
+                    </div>
+                    <div class="event-details">
+                        <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                            <div>
+                                <span class="event-type">Regional Roadshow</span>
+                                <h3 style="margin-top: 5px;">Caribbean-Africa Investment Summit</h3>
+                            </div>
+                            <span class="deal-tag" style="position: static; background: var(--clr-background);">Opening
+                                Soon</span>
+                        </div>
+                        <p style="margin-top: 10px; color: var(--clr-text-muted);">Exploring cross-continental joint
+                            ventures in tourism, logistics, and financial services to strengthen the Afri-Caribbean
+                            trade corridor.</p>
+
+                        <div class="event-meta">
+                            <span><i class="fa-solid fa-map-pin"></i> Bridgetown, Barbados</span>
+                            <span><i class="fa-solid fa-handshake"></i> B2B Matchmaking Available</span>
+                        </div>
+
+                        <div class="event-actions" style="margin-top: 20px;">
+                            <a href="#" class="btn btn-outline" style="opacity: 0.6; pointer-events: none;">Registration
+                                Opens Oct 1st</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom" style="border-top: none; padding-top: 0;">
+                <p>&copy; 2026 African Export-Import Bank. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.querySelector('.menu-toggle').addEventListener('click', function () {
+            document.querySelector('.main-nav').classList.toggle('active');
+        });
+    </script>
+</body>
+
+</html>

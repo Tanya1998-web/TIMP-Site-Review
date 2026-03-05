@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Propose New Event | TIMP</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .form-container {
+            max-width: 800px;
+            margin: var(--spacing-xl) auto;
+            background: white;
+            padding: var(--spacing-xxl);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+        }
+
+        .form-header {
+            text-align: center;
+            margin-bottom: var(--spacing-xl);
+            padding-bottom: var(--spacing-lg);
+            border-bottom: 2px solid var(--clr-background);
+        }
+
+        .form-header h1 {
+            color: var(--clr-primary);
+            font-size: 2rem;
+            margin-bottom: 5px;
+        }
+
+        .form-group {
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 600;
+            color: var(--clr-text-headings);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .form-label span {
+            color: #ef4444;
+            /* Required asterisk */
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1px solid rgba(0, 0, 0, 0.15);
+            border-radius: var(--radius-sm);
+            font-family: var(--font-main);
+            font-size: 1rem;
+            transition: border-color var(--transition-fast);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--clr-primary);
+            box-shadow: 0 0 0 3px rgba(10, 37, 64, 0.1);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-md);
+        }
+
+        .file-upload {
+            border: 2px dashed rgba(0, 0, 0, 0.15);
+            padding: var(--spacing-xl);
+            text-align: center;
+            border-radius: var(--radius-sm);
+            background: var(--clr-background);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .file-upload:hover {
+            border-color: var(--clr-primary);
+            background: rgba(10, 37, 64, 0.02);
+        }
+
+        .file-upload i {
+            font-size: 2rem;
+            color: var(--clr-text-muted);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: var(--spacing-md);
+            margin-top: var(--spacing-xxl);
+            padding-top: var(--spacing-lg);
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        /* Progress Indicator */
+        .progress-indicator {
+            display: flex;
+            justify-content: center;
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+            width: 120px;
+        }
+
+        .step::after {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            width: 100%;
+            height: 2px;
+            background: rgba(0, 0, 0, 0.1);
+            z-index: -1;
+        }
+
+        .step:last-child::after {
+            display: none;
+        }
+
+        .step.active .step-marker {
+            background: var(--clr-primary);
+            color: white;
+            border-color: var(--clr-primary);
+        }
+
+        .step.active~.step .step-marker {
+            background: white;
+            color: var(--clr-text-muted);
+            border-color: rgba(0, 0, 0, 0.1);
+        }
+
+        .step-marker {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--clr-success);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            margin-bottom: 10px;
+            border: 2px solid var(--clr-success);
+        }
+
+        .step-label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--clr-text-main);
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Minimal Logged-in Header -->
+    <header class="main-header">
+        <div class="container header-container" style="height: 60px;">
+            <a href="index.html" class="logo">
+                <div class="logo-icon" style="width:30px; height:30px; font-size: 0.8rem;">T</div>
+                <div class="logo-text">
+                    <span class="bank-name" style="font-size: 0.9rem;">Afreximbank</span>
+                </div>
+            </a>
+            <div style="display: flex; gap: 15px; align-items: center;">
+                <a href="events.html" style="color: var(--clr-text-muted); font-size: 0.9rem; font-weight: 500;"><i
+                        class="fa-solid fa-arrow-left"></i> Back to Calendar</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="form-container">
+
+            <div class="form-header">
+                <h1>Propose New Event</h1>
+                <p>Submit a Roadshow, Forum, or Webinar for review and inclusion in the Global Calendar.</p>
+            </div>
+
+            <div class="progress-indicator">
+                <div class="step active">
+                    <div class="step-marker">1</div>
+                    <div class="step-label">Basic Details</div>
+                </div>
+                <div class="step">
+                    <div class="step-marker">2</div>
+                    <div class="step-label">Logistics</div>
+                </div>
+                <div class="step">
+                    <div class="step-marker">3</div>
+                    <div class="step-label">Target Audience</div>
+                </div>
+            </div>
+
+            <form action="#" method="POST">
+
+                <div class="form-group">
+                    <label class="form-label">Event Title <span>*</span></label>
+                    <input type="text" class="form-control" placeholder="e.g., West Africa Regional Trade Roadshow">
+                </div>
+
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label class="form-label">Event Type <span>*</span></label>
+                        <select class="form-control">
+                            <option value="">Select Type...</option>
+                            <option value="roadshow">Roadshow</option>
+                            <option value="forum">Investment Forum</option>
+                            <option value="trade_fair">Trade Fair</option>
+                            <option value="webinar">Virtual Webinar</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Primary Region <span>*</span></label>
+                        <select class="form-control">
+                            <option value="">Select Region...</option>
+                            <option value="north">North Africa</option>
+                            <option value="west">West Africa</option>
+                            <option value="east">East Africa</option>
+                            <option value="south">Southern Africa</option>
+                            <option value="central">Central Africa</option>
+                            <option value="caribbean">Caribbean</option>
+                            <option value="global">Global / Multi-Region</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Event Concept / Description <span>*</span></label>
+                    <textarea class="form-control"
+                        placeholder="Provide a brief concept note on the objectives and expected outcomes of this event..."></textarea>
+                </div>
+
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label class="form-label">Proposed Start Date <span>*</span></label>
+                        <input type="date" class="form-control">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Proposed End Date <span>*</span></label>
+                        <input type="date" class="form-control">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Location Format <span>*</span></label>
+                    <div style="display: flex; gap: 20px; padding: 10px 0;">
+                        <label style="display: flex; align-items: center; gap: 5px; cursor: pointer;">
+                            <input type="radio" name="format" value="in-person"
+                                style="accent-color: var(--clr-primary);"> In-Person
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 5px; cursor: pointer;">
+                            <input type="radio" name="format" value="virtual" style="accent-color: var(--clr-primary);">
+                            Virtual
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 5px; cursor: pointer;">
+                            <input type="radio" name="format" value="hybrid" style="accent-color: var(--clr-primary);"
+                                checked> Hybrid
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group" style="margin-top: var(--spacing-lg);">
+                    <label class="form-label">Upload Draft Agenda or Concept Note (Optional)</label>
+                    <div class="file-upload">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                        <p style="font-weight: 500; color: var(--clr-text-main);">Click or drag file to upload</p>
+                        <p style="font-size: 0.85rem; color: var(--clr-text-muted);">Word, PDF, or PDF (Max 10MB)</p>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-outline">Cancel</button>
+                    <!-- In a real app, this would submit or go to next step -->
+                    <button type="button" class="btn btn-primary"
+                        onclick="alert('Proposal submitted for review by the Events Committee.')">Submit
+                        Proposal</button>
+                </div>
+            </form>
+
+        </div>
+    </div>
+
+</body>
+
+</html>

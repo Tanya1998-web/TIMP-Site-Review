@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Knowledge & Document Repository | TIMP</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Repository Layout Styles */
+        body {
+            background-color: var(--clr-background);
+        }
+
+        .repo-header {
+            background: var(--clr-primary-dark);
+            color: white;
+            padding: var(--spacing-xl) 0 var(--spacing-xxl);
+        }
+
+        .repo-header h1 {
+            color: white;
+            font-size: 2.5rem;
+        }
+
+        /* Large Centered Search Bar */
+        .master-search {
+            max-width: 800px;
+            margin: var(--spacing-lg) auto 0;
+            position: relative;
+        }
+
+        .master-search i {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--clr-text-muted);
+            font-size: 1.2rem;
+        }
+
+        .master-search input {
+            width: 100%;
+            padding: 1.2rem 2rem 1.2rem 3.5rem;
+            border: none;
+            border-radius: var(--radius-full);
+            font-family: var(--font-main);
+            font-size: 1.1rem;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+            outline: none;
+        }
+
+        .repo-container {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: var(--spacing-xl);
+            margin-top: -40px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .filter-sidebar {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-lg);
+            box-shadow: var(--shadow-md);
+            height: fit-content;
+        }
+
+        .filter-section {
+            margin-bottom: var(--spacing-lg);
+            padding-bottom: var(--spacing-lg);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .filter-section:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .filter-section h4 {
+            margin-bottom: var(--spacing-sm);
+            color: var(--clr-text-main);
+            font-size: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            color: var(--clr-text-muted);
+            font-size: 0.9rem;
+        }
+
+        .checkbox-label input[type="checkbox"] {
+            accent-color: var(--clr-primary);
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+        }
+
+        /* Document Cards */
+        .doc-list {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--spacing-md);
+        }
+
+        .doc-item {
+            background: white;
+            border-radius: var(--radius-md);
+            padding: var(--spacing-lg);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-lg);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            transition: all var(--transition-fast);
+        }
+
+        .doc-item:hover {
+            box-shadow: var(--shadow-md);
+            border-color: rgba(10, 37, 64, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .doc-icon {
+            width: 60px;
+            height: 80px;
+            background: var(--clr-background);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: #ef4444;
+            /* PDF Red */
+            position: relative;
+        }
+
+        .doc-icon.video {
+            color: var(--clr-status-new);
+        }
+
+        .doc-icon.presentation {
+            color: var(--clr-status-warm);
+        }
+
+        .doc-info {
+            flex: 1;
+        }
+
+        .doc-info h3 {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+            color: var(--clr-primary);
+        }
+
+        .doc-meta {
+            display: flex;
+            gap: var(--spacing-md);
+            color: var(--clr-text-muted);
+            font-size: 0.85rem;
+            margin-bottom: 8px;
+        }
+
+        .doc-tags span {
+            display: inline-block;
+            background: var(--clr-background);
+            padding: 2px 8px;
+            border-radius: var(--radius-sm);
+            font-size: 0.75rem;
+            color: var(--clr-text-muted);
+            margin-right: 5px;
+        }
+
+        .doc-actions {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+        }
+
+        .btn-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--clr-background);
+            color: var(--clr-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .btn-icon:hover {
+            background: var(--clr-primary);
+            color: white;
+        }
+
+        /* Tabs */
+        .repo-tabs {
+            display: flex;
+            gap: var(--spacing-lg);
+            margin-bottom: var(--spacing-lg);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+            padding-bottom: 10px;
+        }
+
+        .repo-tab {
+            background: transparent;
+            border: none;
+            font-size: 1.1rem;
+            color: var(--clr-text-muted);
+            font-family: var(--font-main);
+            font-weight: 600;
+            cursor: pointer;
+            position: relative;
+            padding: 5px 0;
+        }
+
+        .repo-tab.active {
+            color: var(--clr-primary);
+        }
+
+        .repo-tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -13px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--clr-secondary);
+            border-radius: 2px 2px 0 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Minimal Logged-in Header -->
+    <header class="main-header">
+        <div class="container header-container" style="height: 60px;">
+            <a href="index.html" class="logo">
+                <div class="logo-icon" style="width:30px; height:30px; font-size: 0.8rem;">T</div>
+                <div class="logo-text">
+                    <span class="bank-name" style="font-size: 0.9rem;">Afreximbank</span>
+                </div>
+            </a>
+            <nav class="main-nav">
+                <ul style="margin: 0;">
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="events.html">Events</a></li>
+                    <li><a href="repository.html" class="active">Knowledge Center</a></li>
+                </ul>
+            </nav>
+            <div style="display: flex; gap: 15px; align-items: center;">
+                <div
+                    style="width: 35px; height: 35px; background: var(--clr-primary); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold;">
+                    JD</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Header & Search -->
+    <section class="repo-header">
+        <div class="container" style="text-align: center;">
+            <h1>Institutional Knowledge Repository</h1>
+            <p style="opacity: 0.8; font-size: 1.1rem;">Secure, searchable archive of pitch decks, session recordings,
+                and regional briefings.</p>
+
+            <div class="master-search">
+                <i class="fa-solid fa-search"></i>
+                <input type="text" placeholder="Search for files, events, sectors, or regions...">
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="container repo-container">
+
+        <!-- Filters -->
+        <aside class="filter-sidebar">
+            <div class="filter-section">
+                <h4>Document Type <i class="fa-solid fa-chevron-up"></i></h4>
+                <div class="checkbox-group">
+                    <label class="checkbox-label"><input type="checkbox" checked> Digital Deal Books (12)</label>
+                    <label class="checkbox-label"><input type="checkbox" checked> Pitch Decks (45)</label>
+                    <label class="checkbox-label"><input type="checkbox"> Event Recordings (28)</label>
+                    <label class="checkbox-label"><input type="checkbox"> Regional Overviews (5)</label>
+                    <label class="checkbox-label"><input type="checkbox"> Macro Briefs (11)</label>
+                </div>
+            </div>
+
+            <div class="filter-section">
+                <h4>Sector Focus <i class="fa-solid fa-chevron-up"></i></h4>
+                <div class="checkbox-group">
+                    <label class="checkbox-label"><input type="checkbox"> Infrastructure (18)</label>
+                    <label class="checkbox-label"><input type="checkbox"> Manufacturing (22)</label>
+                    <label class="checkbox-label"><input type="checkbox"> Trade Finance (15)</label>
+                    <label class="checkbox-label"><input type="checkbox"> Agro-Industry (30)</label>
+                </div>
+            </div>
+
+            <div class="filter-section">
+                <h4>Originating Event <i class="fa-solid fa-chevron-up"></i></h4>
+                <div class="checkbox-group">
+                    <label class="checkbox-label"><input type="checkbox"> IATF 2025</label>
+                    <label class="checkbox-label"><input type="checkbox"> CANEX 2025</label>
+                    <label class="checkbox-label"><input type="checkbox"> Afreximbank AM 2025</label>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Document List -->
+        <main>
+            <div class="repo-tabs">
+                <button class="repo-tab active">All Documents</button>
+                <button class="repo-tab">My Saved Items</button>
+                <button class="repo-tab">Secure Data Rooms <i class="fa-solid fa-lock"
+                        style="font-size: 0.8rem; margin-left: 5px;"></i></button>
+            </div>
+
+            <div class="doc-list">
+
+                <!-- Document 1 -->
+                <div class="doc-item">
+                    <div class="doc-icon"><i class="fa-solid fa-file-pdf"></i></div>
+                    <div class="doc-info">
+                        <h3>East Africa Infrastructure Masterbook 2026</h3>
+                        <div class="doc-meta">
+                            <span><i class="fa-regular fa-calendar"></i> Added: Feb 15, 2026</span>
+                            <span><i class="fa-solid fa-file-lines"></i> PDF (4.2 MB)</span>
+                            <span><i class="fa-solid fa-shield-halved"></i> Public Verified</span>
+                        </div>
+                        <div class="doc-tags">
+                            <span>Deal Book</span>
+                            <span>East Africa</span>
+                            <span>Infrastructure</span>
+                        </div>
+                    </div>
+                    <div class="doc-actions">
+                        <button class="btn-icon" title="Preview File"><i class="fa-regular fa-eye"></i></button>
+                        <button class="btn-icon" title="Download"><i class="fa-solid fa-download"></i></button>
+                    </div>
+                </div>
+
+                <!-- Document 2 -->
+                <div class="doc-item">
+                    <div class="doc-icon presentation"><i class="fa-solid fa-file-powerpoint"></i></div>
+                    <div class="doc-info">
+                        <h3>FinTech Cross-Border Payment Switch - Pitch Deck</h3>
+                        <div class="doc-meta">
+                            <span><i class="fa-regular fa-calendar"></i> Added: Jan 20, 2026</span>
+                            <span><i class="fa-solid fa-file-lines"></i> PPTX (8.5 MB)</span>
+                            <span style="color: var(--clr-status-hot);"><i class="fa-solid fa-lock"></i> Requires
+                                NDA</span>
+                        </div>
+                        <div class="doc-tags">
+                            <span>Pitch Deck</span>
+                            <span>Pan-African</span>
+                            <span>Digital Economy</span>
+                        </div>
+                    </div>
+                    <div class="doc-actions">
+                        <button class="btn-icon" title="Request Access"
+                            style="border-radius: var(--radius-sm); width: auto; padding: 0 15px; font-weight: 600; font-size: 0.85rem;"><i
+                                class="fa-solid fa-key" style="margin-right: 5px;"></i> Request Key</button>
+                    </div>
+                </div>
+
+                <!-- Document 3 -->
+                <div class="doc-item">
+                    <div class="doc-icon video"><i class="fa-solid fa-file-video"></i></div>
+                    <div class="doc-info">
+                        <h3>Plenary Session: Mobilizing Capital for Regional Parks</h3>
+                        <div class="doc-meta">
+                            <span><i class="fa-regular fa-calendar"></i> Added: Nov 10, 2025</span>
+                            <span><i class="fa-solid fa-clock"></i> 45:20 Mins</span>
+                            <span><i class="fa-solid fa-microphone"></i> Event Recording</span>
+                        </div>
+                        <div class="doc-tags">
+                            <span>IATF 2025</span>
+                            <span>Agro-Processing</span>
+                            <span>Panel</span>
+                        </div>
+                    </div>
+                    <div class="doc-actions">
+                        <button class="btn-icon" title="Play Video"><i class="fa-solid fa-play"></i></button>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+
+    </section>
+
+</body>
+
+</html>
