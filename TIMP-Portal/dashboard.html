@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Deal Room Dashboard | TIMP</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Dashboard Layout Styles */
+        body {
+            background-color: var(--clr-background);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .dashboard-container {
+            display: flex;
+            flex: 1;
+            margin-top: 2px;
+            /* Slight separation from header */
+        }
+
+        /* Sidebar Navigation for Logged-In Users */
+        .dashboard-sidebar {
+            width: 280px;
+            background-color: var(--clr-primary-dark);
+            color: var(--clr-text-light);
+            padding: var(--spacing-xl) 0;
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .user-profile {
+            padding: 0 var(--spacing-lg) var(--spacing-xl);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: var(--spacing-lg);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+        }
+
+        .user-avatar {
+            width: 50px;
+            height: 50px;
+            background: var(--clr-secondary);
+            color: var(--clr-primary-dark);
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .user-info h4 {
+            color: var(--clr-white);
+            margin-bottom: 0;
+            font-size: 1rem;
+        }
+
+        .user-info p {
+            color: var(--clr-secondary-light);
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .sidebar-menu {
+            flex: 1;
+        }
+
+        .sidebar-menu ul {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar-menu a {
+            padding: var(--spacing-sm) var(--spacing-lg);
+            color: var(--clr-text-light);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+            transition: all var(--transition-fast);
+            border-left: 3px solid transparent;
+        }
+
+        .sidebar-menu a:hover,
+        .sidebar-menu a.active {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--clr-white);
+        }
+
+        .sidebar-menu a.active {
+            border-left-color: var(--clr-secondary);
+            font-weight: 600;
+        }
+
+        .sidebar-menu i {
+            width: 20px;
+            text-align: center;
+            font-size: 1.1rem;
+            color: var(--clr-secondary);
+        }
+
+        /* Main Dashboard Content */
+        .dashboard-main {
+            flex: 1;
+            padding: var(--spacing-xl);
+            overflow-y: auto;
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .dashboard-title h2 {
+            font-size: 2rem;
+            color: var(--clr-primary);
+            margin-bottom: 5px;
+        }
+
+        .dashboard-title p {
+            color: var(--clr-text-muted);
+        }
+
+        /* Dashboard Stats */
+        .stat-cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: var(--spacing-lg);
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .dash-stat {
+            background: var(--clr-white);
+            padding: var(--spacing-lg);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+        }
+
+        .dash-stat-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: var(--radius-md);
+            background: var(--clr-primary-light);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .dash-stat.accent .dash-stat-icon {
+            background: var(--clr-success);
+        }
+
+        .dash-stat.warning .dash-stat-icon {
+            background: var(--clr-status-warm);
+        }
+
+        .dash-stat-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 0;
+            line-height: 1;
+        }
+
+        .dash-stat-info p {
+            color: var(--clr-text-muted);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 600;
+        }
+
+        /* Matchmaking Section */
+        .match-section {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: var(--spacing-xl);
+        }
+
+        .dash-panel {
+            background: var(--clr-white);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            padding: var(--spacing-lg);
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--spacing-lg);
+            padding-bottom: var(--spacing-sm);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .panel-header h3 {
+            font-size: 1.2rem;
+            color: var(--clr-primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* AI Recommendations List */
+        .match-list {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-md);
+        }
+
+        .match-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: var(--spacing-md);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            border-radius: var(--radius-md);
+            transition: all var(--transition-fast);
+        }
+
+        .match-item:hover {
+            border-color: var(--clr-primary);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .match-item-info {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-lg);
+            flex: 1;
+        }
+
+        .match-score-circle {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.2rem;
+            position: relative;
+        }
+
+        .score-high {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--clr-success);
+            border: 2px solid var(--clr-success);
+        }
+
+        .score-med {
+            background: rgba(245, 158, 11, 0.1);
+            color: var(--clr-status-warm);
+            border: 2px solid var(--clr-status-warm);
+        }
+
+        .match-details h4 {
+            color: var(--clr-text-headings);
+            margin-bottom: 5px;
+        }
+
+        .match-tags span {
+            display: inline-block;
+            background: var(--clr-background);
+            padding: 2px 8px;
+            border-radius: var(--radius-sm);
+            font-size: 0.75rem;
+            color: var(--clr-text-muted);
+            margin-right: 5px;
+        }
+
+        .match-actions {
+            display: flex;
+            gap: var(--spacing-sm);
+        }
+
+        /* Meeting Schedule */
+        .timeline {
+            position: relative;
+            padding-left: 20px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--clr-background);
+        }
+
+        .meeting-item {
+            position: relative;
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .meeting-item::before {
+            content: '';
+            position: absolute;
+            left: -24px;
+            top: 5px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--clr-primary);
+            border: 2px solid white;
+        }
+
+        .meeting-time {
+            font-size: 0.8rem;
+            color: var(--clr-secondary-dark);
+            font-weight: 700;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .meeting-card {
+            background: var(--clr-background);
+            padding: var(--spacing-md);
+            border-radius: var(--radius-md);
+            border-left: 3px solid var(--clr-primary);
+        }
+
+        .meeting-card h5 {
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Minimal Logged-in Header -->
+    <header class="main-header">
+        <div class="container header-container" style="height: 60px;">
+            <a href="index.html" class="logo">
+                <div class="logo-icon" style="width:30px; height:30px; font-size: 0.8rem;">T</div>
+                <div class="logo-text">
+                    <span class="bank-name" style="font-size: 0.9rem;">Afreximbank</span>
+                </div>
+            </a>
+            <div style="display: flex; gap: 15px; align-items: center;">
+                <button class="btn btn-text"><i class="fa-solid fa-bell"></i></button>
+                <div
+                    style="width: 35px; height: 35px; background: var(--clr-primary); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold;">
+                    JD</div>
+            </div>
+        </div>
+    </header>
+
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="dashboard-sidebar">
+            <div class="user-profile">
+                <div class="user-avatar">JD</div>
+                <div class="user-info">
+                    <h4>John Doe</h4>
+                    <p>Alpha Investments LLC</p>
+                </div>
+            </div>
+
+            <nav class="sidebar-menu">
+                <ul>
+                    <li><a href="#"><i class="fa-solid fa-gauge"></i> Overview</a></li>
+                    <li><a href="#" class="active"><i class="fa-solid fa-handshake"></i> AI Deal Room</a></li>
+                    <li><a href="#"><i class="fa-solid fa-folder-open"></i> Data Rooms</a></li>
+                    <li><a href="#"><i class="fa-solid fa-video"></i> Quickfire Pitches</a></li>
+                    <li><a href="#"><i class="fa-solid fa-calendar-check"></i> My Schedule</a></li>
+                    <li><a href="#"><i class="fa-solid fa-building"></i> Digital Stands</a></li>
+                </ul>
+            </nav>
+
+            <div style="padding: var(--spacing-lg); margin-top: auto;">
+                <a href="index.html" style="color: rgba(255,255,255,0.5); font-size: 0.85rem;"><i
+                        class="fa-solid fa-arrow-right-from-bracket"></i> Sign Out</a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-main">
+            <div class="dashboard-header">
+                <div class="dashboard-title">
+                    <h2>Smart B2B Deal Room</h2>
+                    <p>AI-driven project matching based on your recorded investment mandate.</p>
+                </div>
+                <div class="dashboard-actions">
+                    <button class="btn btn-outline" style="margin-right: 10px;"><i class="fa-solid fa-sliders"></i>
+                        Adjust Mandate Filters</button>
+                    <button class="btn btn-primary"><i class="fa-solid fa-download"></i> Export Deal Book PDF</button>
+                </div>
+            </div>
+
+            <div class="stat-cards">
+                <div class="dash-stat">
+                    <div class="dash-stat-icon"><i class="fa-solid fa-star"></i></div>
+                    <div class="dash-stat-info">
+                        <h3>14</h3>
+                        <p>New Matches</p>
+                    </div>
+                </div>
+                <div class="dash-stat">
+                    <div class="dash-stat-icon"><i class="fa-solid fa-eye"></i></div>
+                    <div class="dash-stat-info">
+                        <h3>128</h3>
+                        <p>Prospectus Views</p>
+                    </div>
+                </div>
+                <div class="dash-stat warning">
+                    <div class="dash-stat-icon"><i class="fa-solid fa-clock"></i></div>
+                    <div class="dash-stat-info">
+                        <h3>3</h3>
+                        <p>Pending Requests</p>
+                    </div>
+                </div>
+                <div class="dash-stat accent">
+                    <div class="dash-stat-icon"><i class="fa-solid fa-calendar-alt"></i></div>
+                    <div class="dash-stat-info">
+                        <h3>5</h3>
+                        <p>Meetings Scheduled</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="match-section">
+                <!-- Recommendations Panel -->
+                <div class="dash-panel">
+                    <div class="panel-header">
+                        <h3><i class="fa-solid fa-bolt" style="color: var(--clr-secondary);"></i> Top AI Recommendations
+                        </h3>
+                        <a href="#" style="font-size: 0.85rem; font-weight: 600;">View All Pipeline &rarr;</a>
+                    </div>
+
+                    <div class="match-list">
+                        <!-- Match 1 -->
+                        <div class="match-item">
+                            <div class="match-item-info">
+                                <div class="match-score-circle score-high">98%</div>
+                                <div class="match-details">
+                                    <h4>Regional Power Interconnector (East Africa)</h4>
+                                    <p style="font-size: 0.85rem; color: var(--clr-text-muted); margin-bottom: 8px;">
+                                        Mandate alignment: Sector (Energy), Ticket ($150M), Region.</p>
+                                    <div class="match-tags">
+                                        <span>Infrastructure</span>
+                                        <span>$100M - $200M</span>
+                                        <span>Seeking Lead</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="match-actions" style="flex-direction: column;">
+                                <button class="btn btn-primary btn-sm"><i class="fa-solid fa-calendar-plus"
+                                        style="margin-right: 5px;"></i> Request Meeting</button>
+                                <button class="btn btn-outline btn-sm"><i class="fa-solid fa-file-pdf"
+                                        style="margin-right: 5px;"></i> View Data Room</button>
+                            </div>
+                        </div>
+
+                        <!-- Match 2 -->
+                        <div class="match-item">
+                            <div class="match-item-info">
+                                <div class="match-score-circle score-med">85%</div>
+                                <div class="match-details">
+                                    <h4>Integrated Agri-Industrial Park (West Africa)</h4>
+                                    <p style="font-size: 0.85rem; color: var(--clr-text-muted); margin-bottom: 8px;">
+                                        Mandate alignment: Sector (Agri), Ticket ($85M). Slight variation in risk
+                                        profile.</p>
+                                    <div class="match-tags">
+                                        <span>Agro-Processing</span>
+                                        <span>
+                                            <$100M< /span>
+                                                <span>Due Diligence</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="match-actions" style="flex-direction: column;">
+                                <button class="btn btn-primary btn-sm"><i class="fa-solid fa-calendar-plus"
+                                        style="margin-right: 5px;"></i> Request Meeting</button>
+                                <button class="btn btn-outline btn-sm"><i class="fa-solid fa-play"
+                                        style="margin-right: 5px;"></i> Watch 60s Pitch</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Schedule Panel -->
+                <div class="dash-panel">
+                    <div class="panel-header">
+                        <h3><i class="fa-solid fa-calendar-day"></i> Upcoming Today</h3>
+                    </div>
+
+                    <div class="timeline">
+                        <div class="meeting-item">
+                            <span class="meeting-time">10:00 AM (GMT+1)</span>
+                            <div class="meeting-card">
+                                <h5>Introductory Virtual Call</h5>
+                                <p style="font-size: 0.8rem; color: var(--clr-text-muted);">With: Ministry of Energy,
+                                    Kenya</p>
+                                <a href="#"
+                                    style="font-size: 0.8rem; font-weight: 600; margin-top: 5px; display: inline-block;">Join
+                                    Virtual Room &rarr;</a>
+                            </div>
+                        </div>
+
+                        <div class="meeting-item">
+                            <span class="meeting-time">02:30 PM (GMT+1)</span>
+                            <div class="meeting-card" style="border-left-color: var(--clr-status-warm);">
+                                <h5>Data Room Review Session</h5>
+                                <p style="font-size: 0.8rem; color: var(--clr-text-muted);">With: Afreximbank Deal Team
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+</body>
+
+</html>
